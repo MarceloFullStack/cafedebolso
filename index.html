@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café de Bolso — o caixa que não para quando a internet cai</title>
+<meta name="description" content="Sistema de caixa para cafés, lanchonetes e restaurantes. Caixa, cozinha, garçom no celular e cardápio na mesa. Funciona sem internet, roda até de um pendrive e não tem mensalidade. Teste 15 dias grátis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Café de Bolso — o caixa que não para quando a internet cai">
+<meta property="og:description" content="Caixa, cozinha e garçom no mesmo sistema. Sem mensalidade. Sem depender da internet. Teste 15 dias grátis.">
+<meta property="og:image" content="https://de-bolso.duckdns.org/img/og.jpg">
+<link rel="canonical" href="https://de-bolso.duckdns.org/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#2E211A">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/pdv.webp" fetchpriority="high">
+<style>
+:root{
+  --cafe:#2E211A; --cafe-2:#4A372B; --terra:#B0562A; --terra-2:#93441F; --creme:#FBF6EF; --areia:#E9D9C6;
+  --papel:#FFFDF9; --linha:#E7DCCD; --texto:#2E211A; --suave:#6E5D50; --verde:#2F7A4F;
+  --raio:18px; --sombra:0 1px 2px rgba(46,33,26,.06),0 12px 40px -12px rgba(46,33,26,.28);
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--texto);font:17px/1.6 var(--sans);text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--terra-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;letter-spacing:-.015em;margin:0;font-weight:600}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:22px}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-1{background:var(--terra);color:#fff}
+.btn-1:hover{background:var(--terra-2)}
+.btn-2{border-color:var(--cafe);color:var(--cafe);background:transparent}
+.btn-2:hover{background:var(--cafe);color:var(--creme)}
+.btn small{font-weight:500;opacity:.8}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:rgba(251,246,239,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topo.rolou{border-color:var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cafe);font:700 19px var(--serif)}
+.marca img{width:34px;height:34px}
+.topo nav{display:flex;gap:22px;margin-left:auto}
+.topo nav a{color:var(--suave);text-decoration:none;font-weight:500;font-size:15px}
+.topo nav a:hover{color:var(--cafe)}
+.topo .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media (max-width:860px){.topo nav{display:none}.topo .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cafe-2);background:var(--papel);border:1px solid var(--linha);padding:6px 12px;border-radius:99px}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 18px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--terra);font-weight:600}
+.hero .lead{font-size:19px;color:var(--suave);max-width:34em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.provas{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0;color:var(--cafe-2);font-size:15px;font-weight:500}
+.provas li{display:flex;align-items:center;gap:7px}
+.provas svg{flex:none}
+.palco{position:relative;padding-bottom:40px}
+.janela{background:var(--papel);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);overflow:hidden}
+.janela .barra{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--linha);background:#F5EDE2}
+.janela .barra b{width:10px;height:10px;border-radius:50%;background:#D9C9B6}
+.celular{position:absolute;left:-36px;bottom:0;width:31%;max-width:230px;border-radius:30px;border:7px solid var(--cafe);background:var(--cafe);box-shadow:var(--sombra);overflow:hidden}
+.celular img{border-radius:22px}
+.legenda-palco{position:absolute;right:0;bottom:2px;font-size:13px;color:var(--suave)}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .palco{margin-left:28px}
+  .celular{left:-28px;width:34%}
+}
+
+/* faixa */
+.faixa{border-block:1px solid var(--linha);background:var(--papel)}
+.faixa ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;list-style:none;margin:0;padding:18px 20px;font-weight:600;color:var(--cafe-2);font-size:15px}
+.faixa li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--terra);margin-right:10px;vertical-align:middle}
+
+section{padding:96px 0}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+.intro{max-width:44em;margin-bottom:44px}
+.intro p{font-size:19px;color:var(--suave);margin-top:16px}
+
+/* conta */
+.conta{background:var(--cafe);color:var(--creme)}
+.conta h2{color:#fff}
+.conta .intro p{color:#CDBBA8}
+.conta .kicker{color:#E8A57E}
+.grade-conta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card-conta{border:1px solid rgba(233,217,198,.18);border-radius:var(--raio);padding:28px;background:rgba(255,255,255,.03)}
+.card-conta .num{font:700 clamp(34px,4vw,46px)/1 var(--serif);color:#fff;margin:10px 0 8px}
+.card-conta p{color:#CDBBA8;font-size:16px}
+.card-conta.nosso{background:var(--creme);color:var(--cafe);border-color:transparent}
+.card-conta.nosso .num{color:var(--terra)}
+.card-conta.nosso p{color:var(--suave)}
+.rotulo{font-size:14px;font-weight:600;opacity:.85}
+.fonte{margin-top:18px;font-size:13px;color:#A8927E}
+@media (max-width:860px){.grade-conta{grid-template-columns:1fr}}
+
+/* tour */
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.aba{font:600 15px var(--sans);padding:11px 16px;border-radius:12px;border:1px solid var(--linha);background:var(--papel);color:var(--cafe-2);cursor:pointer;min-height:44px}
+.aba[aria-selected="true"]{background:var(--cafe);border-color:var(--cafe);color:var(--creme)}
+.painel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:center}
+.painel[hidden]{display:none}
+.painel .texto h3{font-size:30px;margin-bottom:14px}
+.painel .texto p{color:var(--suave);font-size:18px}
+.painel ul{margin:18px 0 0;padding:0;list-style:none}
+.painel li{padding:10px 0;border-top:1px solid var(--linha);font-size:16px}
+.painel li strong{color:var(--cafe)}
+.duplo{display:flex;gap:16px;justify-content:center}
+.duplo .celular{position:static;width:46%;max-width:260px}
+@media (max-width:900px){.painel{grid-template-columns:1fr}.painel .texto{order:-1}}
+
+/* offline */
+.offline .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.diagrama{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px}
+.lista-check{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.lista-check li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:17px}
+.lista-check li span{color:var(--suave);display:block;font-size:15px}
+@media (max-width:900px){.offline .wrap{grid-template-columns:1fr}}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p;list-style:none;padding:0;margin:0}
+.passos li{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:26px 22px;position:relative}
+.passos li::before{counter-increment:p;content:counter(p);font:700 40px/1 var(--serif);color:var(--terra);display:block;margin-bottom:14px}
+.passos h3{font-size:20px;margin-bottom:8px}
+.passos p{color:var(--suave);font-size:15.5px}
+@media (max-width:900px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+/* honesto */
+.honesto{background:var(--papel);border-block:1px solid var(--linha)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.caixa-h{border-radius:var(--raio);padding:28px;border:1px solid var(--linha);background:var(--creme)}
+.caixa-h h3{font-size:22px;margin-bottom:12px}
+.caixa-h ul{margin:0;padding-left:20px;color:var(--cafe-2)}
+.caixa-h li{margin:8px 0}
+@media (max-width:860px){.duas{grid-template-columns:1fr}}
+
+/* baixar */
+.baixar{background:linear-gradient(180deg,var(--creme),#F3E8DA)}
+.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dl{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:26px;display:flex;flex-direction:column;gap:12px}
+.dl.recomendado{border:2px solid var(--terra);box-shadow:var(--sombra)}
+.dl h3{font-size:24px}
+.dl .meta{font-size:14px;color:var(--suave)}
+.dl .btn{justify-content:center;margin-top:auto}
+.dl .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--terra);color:#fff;border-radius:99px;padding:4px 10px}
+.dl.off{opacity:.75}
+.notas{margin-top:26px;display:grid;gap:10px;font-size:15px;color:var(--suave);max-width:60em}
+.notas code{font-size:13px;background:var(--papel);border:1px solid var(--linha);padding:1px 6px;border-radius:6px;word-break:break-all}
+@media (max-width:900px){.downloads{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;font:600 19px/1.35 var(--sans);padding:16px 36px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 28px/1 var(--sans);color:var(--terra)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--suave);padding:0 0 18px}
+
+footer{background:var(--cafe);color:#CDBBA8;padding:48px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer .marca{color:var(--creme)}
+footer .marca img{background:var(--creme);border-radius:10px;padding:3px}
+footer a{color:#E8A57E}
+
+.revela{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.revela.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revela{opacity:1;transform:none;transition:none}}
+.contato[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo.svg" alt="" width="34" height="34">Café de Bolso</a>
+    <nav aria-label="Seções">
+      <a href="#conta">Preço</a>
+      <a href="#tour">Como funciona</a>
+      <a href="#offline">Sem internet</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-1" href="#baixar">Baixar grátis</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div>
+      <span class="selo"><i></i>Para cafés, lanchonetes e restaurantes</span>
+      <h1 id="titulo">O caixa que <em>não para</em> quando a internet cai.</h1>
+      <p class="lead">Caixa, cozinha, garçom no celular e cardápio na mesa, tudo num programa que roda no computador que você já tem — até direto de um pendrive. Você paga uma vez e ele é seu.</p>
+      <div class="acoes">
+        <a class="btn btn-1" href="#baixar">Testar 15 dias grátis</a>
+        <a class="btn btn-2" href="#tour">Ver o sistema por dentro</a>
+      </div>
+      <ul class="provas">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem mensalidade</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funciona sem internet</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não precisa instalar</li>
+      </ul>
+    </div>
+    <div class="palco">
+      <div class="janela">
+        <div class="barra" aria-hidden="true"><b></b><b></b><b></b></div>
+        <img src="img/pdv.webp" width="1600" height="1000" alt="Tela do caixa do Café de Bolso com fotos dos produtos à esquerda e o pedido da mesa à direita, total de R$ 77,00 e taxa de serviço de 10%." fetchpriority="high">
+      </div>
+      <div class="celular"><img src="img/cliente.webp" width="780" height="1688" alt="Cardápio no celular do cliente, aberto pelo QR Code da mesa, com botão Chamar garçom." loading="lazy"></div>
+      <p class="legenda-palco">Telas reais do programa.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-label="Recursos">
+  <ul>
+    <li>Pix com QR Code</li>
+    <li>Divide a conta</li>
+    <li>Taxa de serviço de 10%</li>
+    <li>Impressora térmica</li>
+    <li>Estoque e despesas</li>
+    <li>Fechamento de caixa</li>
+  </ul>
+</div>
+
+<section class="conta" id="conta" aria-labelledby="t-conta">
+  <div class="wrap">
+    <div class="intro revela">
+      <p class="kicker">A conta que ninguém faz</p>
+      <h2 id="t-conta">Mensalidade parece pouco. Até você somar.</h2>
+      <p>Os sistemas por assinatura para restaurante cobram, em média, de R$ 115 a R$ 240 por mês. E continuam cobrando no mês em que a internet caiu e o caixa parou.</p>
+    </div>
+    <div class="grade-conta">
+      <div class="card-conta revela">
+        <span class="rotulo">Assinatura, por ano</span>
+        <div class="num">até R$ 2.880</div>
+        <p>12 boletos por ano, todo ano. Se parar de pagar, o sistema para junto.</p>
+      </div>
+      <div class="card-conta revela">
+        <span class="rotulo">Assinatura, em 5 anos</span>
+        <div class="num">até R$ 14.400</div>
+        <p>O preço de uma reforma no salão — gasto só para continuar vendendo.</p>
+      </div>
+      <div class="card-conta nosso revela">
+        <span class="rotulo">Café de Bolso</span>
+        <div class="num">paga uma vez</div>
+        <p>A licença é para sempre no computador ou pendrive onde você ativar. Sem boleto todo mês, sem reajuste.</p>
+      </div>
+    </div>
+    <p class="fonte">Faixa de preços: planos de entrada de sistemas para restaurante por assinatura divulgados no Brasil em 2026. A soma considera o maior valor da faixa.</p>
+  </div>
+</section>
+
+<section id="tour" aria-labelledby="t-tour">
+  <div class="wrap">
+    <div class="intro revela">
+      <p class="kicker">Por dentro</p>
+      <h2 id="t-tour">Do pedido ao fechamento, sem papelzinho perdido.</h2>
+      <p>Estas são as telas de verdade, de uma loja de exemplo. Toque em cada parte da operação.</p>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Partes do sistema">
+      <button class="aba" role="tab" id="a-caixa" aria-controls="p-caixa" aria-selected="true">Caixa</button>
+      <button class="aba" role="tab" id="a-cozinha" aria-controls="p-cozinha" aria-selected="false" tabindex="-1">Cozinha</button>
+      <button class="aba" role="tab" id="a-garcom" aria-controls="p-garcom" aria-selected="false" tabindex="-1">Garçom</button>
+      <button class="aba" role="tab" id="a-mesa" aria-controls="p-mesa" aria-selected="false" tabindex="-1">Cliente na mesa</button>
+      <button class="aba" role="tab" id="a-pedidos" aria-controls="p-pedidos" aria-selected="false" tabindex="-1">Pedidos e mesas</button>
+      <button class="aba" role="tab" id="a-fechamento" aria-controls="p-fechamento" aria-selected="false" tabindex="-1">Fechamento</button>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-caixa" aria-labelledby="a-caixa">
+      <div class="janela"><div class="barra" aria-hidden="true"><b></b><b></b><b></b></div><img src="img/pdv.webp" width="1600" height="1000" alt="Caixa com produtos e pedido em montagem." loading="lazy"></div>
+      <div class="texto">
+        <h3>Toca no produto. Pronto.</h3>
+        <p>Foto grande, preço em reais e o pedido montando do lado. Quem tem pressa usa o teclado: F2 escolhe a mesa, a barra de espaço fecha o pedido.</p>
+        <ul>
+          <li><strong>No local, retirada, entrega</strong> — o tipo de pedido muda com um toque.</li>
+          <li><strong>Pix, cartão e dinheiro</strong> — inclusive misturados na mesma conta, com troco calculado.</li>
+          <li><strong>Segurar a mesa</strong> — guarde a comanda e volte a ela depois.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-cozinha" aria-labelledby="a-cozinha" hidden>
+      <div class="janela"><div class="barra" aria-hidden="true"><b></b><b></b><b></b></div><img src="img/cozinha.webp" width="1600" height="1000" alt="Tela da cozinha com colunas Aguardando, Em preparo, Pronto e Entregue." loading="lazy"></div>
+      <div class="texto">
+        <h3>A cozinha vê o pedido na hora.</h3>
+        <p>Um tablet ou monitor velho na cozinha vira a tela de pedidos. O cozinheiro arrasta de "Aguardando" para "Pronto" e o caixa fica sabendo.</p>
+        <ul>
+          <li><strong>Cronômetro em cada pedido</strong> — dá para ver o que está atrasando.</li>
+          <li><strong>Mesa e tipo do pedido</strong> no cartão, em letra grande.</li>
+          <li><strong>Garçom avisado</strong> quando o prato fica pronto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-garcom" aria-labelledby="a-garcom" hidden>
+      <div class="duplo">
+        <div class="celular"><img src="img/garcom.webp" width="780" height="1688" alt="App do garçom no celular, com as mesas e o cardápio." loading="lazy"></div>
+        <div class="celular"><img src="img/garcom-carrinho.webp" width="780" height="1688" alt="Comanda da mesa no app do garçom, com itens novos e botão Adicionar ao pedido." loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <h3>O garçom anota na mesa, pelo celular dele.</h3>
+        <p>Não tem app para baixar na loja de aplicativos: o garçom lê um QR Code, entra com o PIN dele e pronto. O pedido vai direto para a cozinha.</p>
+        <ul>
+          <li><strong>Vê o que já saiu da cozinha</strong> em cada mesa.</li>
+          <li><strong>Cobra na mesa</strong> com Pix, cartão ou dinheiro, e divide a conta.</li>
+          <li><strong>Muda o cliente de mesa</strong> sem refazer o pedido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-mesa" aria-labelledby="a-mesa" hidden>
+      <div class="duplo">
+        <div class="celular"><img src="img/cliente.webp" width="780" height="1688" alt="Cardápio da mesa no celular do cliente." loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <h3>O cliente pede pelo QR da mesa.</h3>
+        <p>Cada mesa tem um cartão com QR Code, impresso pelo próprio programa. O cliente vê o cardápio com fotos, pede, acompanha a conta e chama o garçom — pelo Wi-Fi da loja.</p>
+        <ul>
+          <li><strong>Você aprova antes</strong> de o pedido ir para a cozinha.</li>
+          <li><strong>"Chamar garçom"</strong> dizendo o motivo do chamado.</li>
+          <li><strong>Várias pessoas na mesma mesa</strong> pedindo do próprio celular.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-pedidos" aria-labelledby="a-pedidos" hidden>
+      <div class="janela"><div class="barra" aria-hidden="true"><b></b><b></b><b></b></div><img src="img/mesas.webp" width="1600" height="1000" alt="Tela de mesas mostrando quais estão ocupadas e o que cada uma pediu." loading="lazy"></div>
+      <div class="texto">
+        <h3>Todas as mesas numa tela só.</h3>
+        <p>Quem está ocupado, há quanto tempo, o que pediu e o que já saiu da cozinha. A tela de pedidos abre no dia de hoje e mostra cada etapa: pendente, em preparo, pronto, servido.</p>
+        <ul>
+          <li><strong>Planta do salão</strong> com as mesas no lugar certo.</li>
+          <li><strong>Garçom responsável</strong> por mesa.</li>
+          <li><strong>Busca por número, nome ou telefone.</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-fechamento" aria-labelledby="a-fechamento" hidden>
+      <div class="janela"><div class="barra" aria-hidden="true"><b></b><b></b><b></b></div><img src="img/caixa.webp" width="1600" height="1000" alt="Relatório do caixa com entradas por Pix, dinheiro e cartão, produtos mais vendidos e turnos." loading="lazy"></div>
+      <div class="texto">
+        <h3>No fim do dia, a conta fecha.</h3>
+        <p>Abra o turno com o troco da gaveta e feche conferindo o dinheiro. O programa mostra quanto entrou em Pix, cartão e dinheiro, o que mais vendeu e o horário de pico.</p>
+        <ul>
+          <li><strong>Diferença de caixa</strong> calculada na hora.</li>
+          <li><strong>Despesas e retiradas</strong> registradas no mesmo lugar.</li>
+          <li><strong>Exporta para planilha</strong> quando o contador pedir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offline" id="offline" aria-labelledby="t-off">
+  <div class="wrap">
+    <div class="revela">
+      <p class="kicker">Sem internet, de verdade</p>
+      <h2 id="t-off">A internet caiu às 20h de sábado. E daí?</h2>
+      <p style="font-size:19px;color:var(--suave);margin-top:16px">O Café de Bolso não roda "na nuvem". Ele roda no computador do balcão, e os celulares e a tela da cozinha conversam com ele pelo Wi-Fi da própria loja. O roteador precisa estar ligado; a internet, não.</p>
+      <ul class="lista-check">
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Seus dados não saem da loja<span>Vendas, clientes e produtos ficam numa pasta ao lado do programa. Nada é enviado para servidor nenhum.</span></div></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Cópia de segurança todo dia<span>Automática. E você pode mandar uma segunda cópia para outro pendrive.</span></div></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Leva no bolso<span>Rode direto do pendrive. Trocou de computador? Espete o pendrive no outro e continue.</span></div></li>
+      </ul>
+    </div>
+    <div class="diagrama revela" aria-hidden="true">
+      <svg viewBox="0 0 520 380" width="100%" role="img">
+        <defs><marker id="m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><circle cx="5" cy="5" r="4" fill="#B0562A"/></marker></defs>
+        <g font-family="Instrument Sans, sans-serif" font-size="14" fill="#2E211A">
+          <rect x="180" y="140" width="160" height="100" rx="12" fill="#2E211A"/>
+          <rect x="192" y="152" width="136" height="70" rx="5" fill="#FBF6EF"/>
+          <text x="260" y="192" text-anchor="middle" font-weight="700" font-size="15">Caixa</text>
+          <text x="260" y="210" text-anchor="middle" font-size="12" fill="#6E5D50">computador do balcão</text>
+          <rect x="236" y="240" width="48" height="10" rx="3" fill="#4A372B"/>
+          <g stroke="#B0562A" stroke-width="2" stroke-dasharray="5 6" fill="none">
+            <path d="M200 150 L95 80"/><path d="M320 150 L425 80"/><path d="M200 230 L95 300"/><path d="M320 230 L425 300"/>
+          </g>
+          <g>
+            <rect x="40" y="40" width="110" height="64" rx="10" fill="#fff" stroke="#E7DCCD"/><text x="95" y="70" text-anchor="middle" font-weight="600">Cozinha</text><text x="95" y="88" text-anchor="middle" font-size="12" fill="#6E5D50">tablet ou monitor</text>
+            <rect x="370" y="40" width="110" height="64" rx="10" fill="#fff" stroke="#E7DCCD"/><text x="425" y="70" text-anchor="middle" font-weight="600">Garçom</text><text x="425" y="88" text-anchor="middle" font-size="12" fill="#6E5D50">celular</text>
+            <rect x="40" y="276" width="110" height="64" rx="10" fill="#fff" stroke="#E7DCCD"/><text x="95" y="306" text-anchor="middle" font-weight="600">Cliente</text><text x="95" y="324" text-anchor="middle" font-size="12" fill="#6E5D50">QR da mesa</text>
+            <rect x="370" y="276" width="110" height="64" rx="10" fill="#fff" stroke="#E7DCCD"/><text x="425" y="306" text-anchor="middle" font-weight="600">2º caixa</text><text x="425" y="324" text-anchor="middle" font-size="12" fill="#6E5D50">notebook</text>
+          </g>
+          <text x="260" y="128" text-anchor="middle" font-size="13" fill="#B0562A" font-weight="600">Wi-Fi da loja</text>
+          <g transform="translate(436 176)">
+            <circle cx="22" cy="22" r="22" fill="#F3E8DA"/>
+            <path d="M10 22a12 12 0 0 1 24 0M15 22a7 7 0 0 1 14 0" stroke="#6E5D50" stroke-width="2" fill="none"/>
+            <path d="M9 9l26 26" stroke="#B0562A" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text x="458" y="240" text-anchor="middle" font-size="12" fill="#6E5D50">internet</text>
+          <text x="458" y="255" text-anchor="middle" font-size="12" fill="#6E5D50">desnecessária</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-passos">
+  <div class="wrap">
+    <div class="intro revela">
+      <p class="kicker">Começar</p>
+      <h2 id="t-passos">Hoje à tarde você já está vendendo.</h2>
+    </div>
+    <ol class="passos">
+      <li class="revela"><h3>Baixe</h3><p>Um arquivo só, para Windows ou Linux. Pode salvar num pendrive.</p></li>
+      <li class="revela"><h3>Abra</h3><p>Dois cliques. Não tem instalação, não pede cadastro na internet.</p></li>
+      <li class="revela"><h3>Monte o cardápio</h3><p>Comece do zero ou de um cardápio de exemplo, e troque nomes, preços e fotos.</p></li>
+      <li class="revela"><h3>Use 15 dias grátis</h3><p>Tudo liberado. Gostou? Ative com um código e ele é seu para sempre.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="honesto" aria-labelledby="t-hon">
+  <div class="wrap">
+    <div class="intro revela">
+      <p class="kicker">Sem letra miúda</p>
+      <h2 id="t-hon">Para quem ele serve. E para quem não serve.</h2>
+    </div>
+    <div class="duas">
+      <div class="caixa-h revela">
+        <h3>É para você se…</h3>
+        <ul>
+          <li>tem café, lanchonete, padaria, bar ou restaurante pequeno ou médio;</li>
+          <li>cansou de pagar mensalidade e de depender da internet;</li>
+          <li>quer cozinha, garçom e mesas conversando sem papel;</li>
+          <li>quer os dados da loja no seu computador, não no de outra empresa.</li>
+        </ul>
+      </div>
+      <div class="caixa-h revela">
+        <h3>Não é para você se…</h3>
+        <ul>
+          <li>precisa emitir nota fiscal (NFC-e) pelo próprio sistema — o cupom impresso é um comprovante não fiscal;</li>
+          <li>precisa receber pedidos de iFood e outros aplicativos de entrega automaticamente;</li>
+          <li>quer acompanhar várias lojas de longe, pela internet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="baixar" id="baixar" aria-labelledby="t-baixar">
+  <div class="wrap">
+    <div class="intro revela">
+      <p class="kicker">Download</p>
+      <h2 id="t-baixar">Baixe e teste 15 dias, sem cadastro.</h2>
+      <p>Versão <strong data-versao>3.14.2</strong>. Tudo liberado no teste. Depois dos 15 dias, seus dados e relatórios continuam acessíveis; só o lançamento de vendas novas pede a ativação.</p>
+    </div>
+    <div class="downloads">
+      <div class="dl" data-so="windows">
+        <span class="tag" hidden>Para o seu computador</span>
+        <h3>Windows</h3>
+        <p class="meta">Windows 10 ou 11, 64 bits · 125 MB</p>
+        <p>Abre sem instalar. Funciona do disco do computador ou de um pendrive.</p>
+        <a class="btn btn-1" href="https://github.com/MarceloFullStack/cafedebolso/releases/latest/download/CafeDeBolso-Windows.exe">Baixar para Windows</a>
+      </div>
+      <div class="dl" data-so="linux">
+        <span class="tag" hidden>Para o seu computador</span>
+        <h3>Linux</h3>
+        <p class="meta">AppImage, 64 bits · 150 MB</p>
+        <p>Marque o arquivo como executável e dê dois cliques.</p>
+        <a class="btn btn-1" href="https://github.com/MarceloFullStack/cafedebolso/releases/latest/download/CafeDeBolso-Linux.AppImage">Baixar para Linux</a>
+      </div>
+      <div class="dl off" data-so="mac">
+        <h3>Mac</h3>
+        <p class="meta">macOS</p>
+        <p>A versão para Mac é preparada sob encomenda. Fale com a gente.</p>
+      </div>
+    </div>
+    <div class="notas">
+      <p><strong>No Windows</strong>, na primeira vez pode aparecer "O Windows protegeu o computador". Clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>. Isso acontece com programas novos que ainda não têm assinatura digital.</p>
+      <p><strong>Celulares e tablets</strong> não precisam baixar nada: eles abrem o sistema pelo navegador, no Wi-Fi da loja.</p>
+      <p>Conferência do arquivo (SHA-256): <a href="https://github.com/MarceloFullStack/cafedebolso/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+    </div>
+    <div class="contato" id="contato" hidden>
+      <p style="margin-top:26px"><a class="btn btn-2" id="whats" href="#">Falar no WhatsApp para ativar</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="intro"><p class="kicker">Dúvidas</p><h2 id="t-faq">Perguntas de quem está no balcão.</h2></div>
+    <div class="faq">
+      <details><summary>Precisa de internet para funcionar?</summary><p>Não. O programa roda no seu computador. Celulares, tablet da cozinha e cardápio da mesa usam o Wi-Fi da loja para falar com ele, mas não precisam de internet.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. Você paga a licença uma vez. Ela vale para sempre no computador ou pendrive onde foi ativada.</p></details>
+      <details><summary>Como ativo depois do teste?</summary><p>No programa, em Configurações › Sobre, aparece o código do seu aparelho. Você envia esse código para quem vende a licença e recebe de volta um código de ativação. Cola, e pronto. Não precisa de internet para isso.</p></details>
+      <details><summary>Preciso comprar computador novo?</summary><p>Não. Um computador comum com Windows 10 ou 11 resolve. A tela da cozinha pode ser um tablet ou um monitor que você já tem.</p></details>
+      <details><summary>E se o computador quebrar?</summary><p>O programa faz uma cópia de segurança todo dia e pode mandar uma segunda cópia para outro pendrive. Se você usa direto do pendrive, é só espetar em outro computador.</p></details>
+      <details><summary>Funciona com impressora térmica?</summary><p>Sim. Imprime conta, pedido da cozinha e comprovante em impressoras térmicas comuns (padrão ESC/POS), por USB ou pela rede.</p></details>
+      <details><summary>Emite nota fiscal?</summary><p>Não. O comprovante impresso é não fiscal. Se a sua loja precisa emitir NFC-e, use o emissor da sua contabilidade junto.</p></details>
+      <details><summary>Quantos celulares posso conectar?</summary><p>Quantos a sua loja tiver no Wi-Fi: garçons, tela da cozinha, segundo caixa e os clientes pedindo pela mesa.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo.svg" alt="" width="30" height="30">Café de Bolso</a>
+    <p>Sistema de caixa para cafés, lanchonetes e restaurantes. Feito no Brasil.</p>
+    <p><a href="#baixar">Baixar</a> · <a href="#duvidas">Dúvidas</a></p>
+  </div>
+</footer>
+
+<script>
+// Número de WhatsApp para vendas, só dígitos com DDI (ex.: 5511999999999). Vazio esconde o botão.
+const WHATSAPP = '';
+
+(function () {
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 8), { passive: true });
+
+  // Abas do tour, com setas do teclado.
+  const abas = [...document.querySelectorAll('.aba')];
+  function abrir(aba) {
+    abas.forEach((a) => {
+      const ativa = a === aba;
+      a.setAttribute('aria-selected', String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+    });
+  }
+  abas.forEach((a, i) => {
+    a.addEventListener('click', () => abrir(a));
+    a.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const prox = abas[(i + d + abas.length) % abas.length];
+      prox.focus(); abrir(prox);
+    });
+  });
+
+  // Destaca o download do sistema de quem está visitando.
+  const ua = navigator.userAgent;
+  const so = /Windows/.test(ua) ? 'windows' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : '';
+  const card = so && document.querySelector('.dl[data-so="' + so + '"]');
+  if (card && !card.classList.contains('off')) { card.classList.add('recomendado'); card.querySelector('.tag').hidden = false; }
+
+  if (WHATSAPP) {
+    const texto = encodeURIComponent('Olá! Quero ativar o Café de Bolso.');
+    document.getElementById('whats').href = 'https://wa.me/' + WHATSAPP + '?text=' + texto;
+    document.getElementById('contato').hidden = false;
+  }
+
+  // Entrada suave dos blocos ao rolar.
+  const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.revela').forEach((el) => (io ? io.observe(el) : el.classList.add('ok')));
+})();
+</script>
+</body>
+</html>
